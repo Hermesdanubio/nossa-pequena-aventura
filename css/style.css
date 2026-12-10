@@ -1,0 +1,916 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #080916;
+    color: #ffffff;
+    font-family: 'Montserrat', sans-serif;
+    min-height: 100vh;
+}
+
+.game-container {
+    min-height: 100vh;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background:
+        radial-gradient(ellipse at 50% 40%, #30234f 0%, transparent 55%),
+        linear-gradient(145deg, #080916, #151127, #090b1b);
+}
+
+/* ESTRELAS */
+
+.stars {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+
+    background-image:
+        radial-gradient(2px 2px at 20% 30%, #ffffff, transparent),
+        radial-gradient(2px 2px at 80% 20%, #ffffff, transparent),
+        radial-gradient(1px 1px at 50% 70%, #ffffff, transparent),
+        radial-gradient(2px 2px at 70% 85%, #ffffff, transparent),
+        radial-gradient(1px 1px at 30% 90%, #ffffff, transparent),
+        radial-gradient(2px 2px at 90% 55%, #ffffff, transparent);
+
+    background-size: 250px 250px;
+    opacity: 0.65;
+
+    animation: starsMove 30s linear infinite;
+}
+
+@keyframes starsMove {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(-250px);
+    }
+}
+
+/* TELA INICIAL */
+
+.intro-screen,
+.chapter-screen {
+    position: relative;
+    z-index: 2;
+
+    width: 90%;
+    max-width: 750px;
+    text-align: center;
+
+    padding: 40px 20px;
+
+    animation: appear 1.3s ease;
+}
+
+.game-label,
+.chapter-number {
+    color: #c7a8ff;
+    font-size: 11px;
+    letter-spacing: 5px;
+    margin-bottom: 30px;
+    font-weight: 600;
+}
+
+h1 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(38px, 7vw, 70px);
+    line-height: 1.2;
+    font-weight: 500;
+    color: #ffffff;
+    text-shadow: 0 0 30px #b38aff55;
+}
+
+h1 span {
+    display: block;
+    color: #c5a2ff;
+}
+
+.subtitle {
+    margin: 25px auto 0;
+    max-width: 500px;
+    color: #c2bfd3;
+    font-size: 14px;
+    line-height: 1.9;
+    font-weight: 300;
+}
+
+.story-text {
+    margin: 25px auto 0;
+    max-width: 570px;
+    color: #d8d2e6;
+    font-size: 14px;
+    line-height: 1.9;
+    font-weight: 300;
+}
+
+.story-text p + p {
+    margin-top: 14px;
+}
+
+.decorative-line {
+    margin: 35px auto;
+    width: 180px;
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #b994ff,
+        transparent
+    );
+    position: relative;
+}
+
+.decorative-line span {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    background: #211936;
+    color: #d5baff;
+    padding: 0 12px;
+    font-size: 20px;
+}
+
+.invitation {
+    color: #e5dff0;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+/* BOTÃO */
+
+button {
+    border: 1px solid #c5a2ff;
+    border-radius: 5px;
+
+    background: linear-gradient(135deg, #7650a9, #49306e);
+    color: white;
+
+    padding: 16px 30px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    letter-spacing: 1px;
+
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 0 25px #a16aff25;
+}
+
+button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 35px #b994ff70;
+    background: linear-gradient(135deg, #946acb, #61418d);
+}
+
+button span {
+    margin-left: 10px;
+    font-size: 17px;
+}
+
+.footer-text {
+    margin-top: 55px;
+    color: #77728b;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+/* SEGUNDO CAPÍTULO */
+
+.chapter-screen h2 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(27px, 5vw, 43px);
+    color: #d6baff;
+    font-weight: 500;
+    margin-bottom: 25px;
+}
+
+.chapter-screen p {
+    color: #d0cbdc;
+    font-size: 14px;
+    line-height: 2;
+    margin-bottom: 35px;
+}
+
+.hidden {
+    display: none;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 600px) {
+    .intro-screen,
+    .chapter-screen {
+        padding: 25px 15px;
+    }
+
+    .game-label {
+        letter-spacing: 3px;
+    }
+
+    .subtitle {
+        font-size: 13px;
+    }
+
+    button {
+        padding: 15px 22px;
+    }
+}
+
+/* CAIXA DE DIÁLOGO RPG */
+
+.dialogue-box {
+    width: 100%;
+    max-width: 650px;
+    margin: 35px auto 0;
+
+    background: linear-gradient(
+        145deg,
+        rgba(40, 29, 65, 0.95),
+        rgba(19, 18, 39, 0.98)
+    );
+
+    border: 1px solid #a987df;
+    border-radius: 12px;
+
+    box-shadow:
+        0 0 25px #a16aff20,
+        inset 0 0 25px #a16aff10;
+
+    text-align: left;
+    overflow: hidden;
+}
+
+.dialogue-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 18px 22px;
+
+    background: rgba(177, 137, 255, 0.10);
+    border-bottom: 1px solid #a987df55;
+
+    color: #d9c2ff;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.dialogue-icon {
+    color: #e4baff;
+    font-size: 23px;
+}
+
+.dialogue-content {
+    min-height: 150px;
+    padding: 35px 28px;
+
+    display: flex;
+    align-items: center;
+}
+
+.dialogue-content p {
+    color: #f1eafa;
+    font-size: 15px;
+    line-height: 2;
+    font-weight: 300;
+    margin: 0;
+}
+
+.dialogue-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 15px 22px;
+
+    border-top: 1px solid #a987df40;
+}
+
+#dialogueProgress {
+    color: #a99aba;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+#nextDialogueButton {
+    padding: 12px 22px;
+    font-size: 11px;
+}
+
+.mission-footer {
+    margin-top: 35px;
+    color: #a99aba;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+@media (max-width: 600px) {
+    .dialogue-content {
+        min-height: 170px;
+        padding: 25px 20px;
+    }
+
+    .dialogue-content p {
+        font-size: 13px;
+    }
+
+    .dialogue-header {
+        padding: 15px;
+    }
+
+    .dialogue-footer {
+        padding: 12px 15px;
+    }
+}
+
+/* MISSÃO 02 - QUIZ */
+
+.quiz-screen {
+    position: relative;
+    z-index: 2;
+    width: 90%;
+    max-width: 750px;
+    margin: auto;
+    padding: 40px 20px;
+    text-align: center;
+    animation: appear 1s ease;
+}
+
+.quiz-screen h2 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(27px, 5vw, 43px);
+    color: #d6baff;
+    font-weight: 500;
+}
+
+.quiz-subtitle {
+    color: #c2bfd3;
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 20px auto 30px;
+}
+
+.quiz-box {
+    background: linear-gradient(
+        145deg,
+        rgba(40, 29, 65, 0.97),
+        rgba(19, 18, 39, 0.98)
+    );
+
+    border: 1px solid #a987df;
+    border-radius: 12px;
+    padding: 28px;
+
+    box-shadow: 0 0 30px #a16aff25;
+}
+
+.quiz-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    color: #c5a2ff;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.quiz-progress {
+    width: 100%;
+    height: 5px;
+    background: #ffffff15;
+    border-radius: 10px;
+    margin: 20px 0 30px;
+    overflow: hidden;
+}
+
+#quizProgressBar {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #865bc0, #d5baff);
+    transition: width 0.4s ease;
+}
+
+.quiz-box h3 {
+    color: #ffffff;
+    font-family: 'Cinzel', serif;
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.answers-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.answer-option {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #a987df55;
+    border-radius: 7px;
+    background: #ffffff08;
+    color: #e8def7;
+    text-align: left;
+    font-size: 12px;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.answer-option:hover:not(:disabled) {
+    background: #a987df25;
+    border-color: #c5a2ff;
+    transform: translateX(4px);
+}
+
+.answer-option:disabled {
+    cursor: default;
+    opacity: 0.8;
+}
+
+.answer-option.correct {
+    border-color: #75d6a1;
+    background: #75d6a120;
+    color: #a9f0c7;
+}
+
+.answer-option.wrong {
+    border-color: #e78b9b;
+    background: #e78b9b15;
+    color: #ffc0cb;
+}
+
+#quizFeedback {
+    min-height: 45px;
+    margin: 20px 0 10px;
+    color: #d5baff;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+#nextQuestionButton:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none;
+}
+
+@media (max-width: 600px) {
+    .quiz-box {
+        padding: 20px 15px;
+    }
+
+    .quiz-box h3 {
+        font-size: 17px;
+    }
+
+    .answer-option {
+        font-size: 11px;
+    }
+}
+
+/* MISSÃO 03 - CARTA ROMÂNTICA */
+
+.letter-screen {
+    position: relative;
+    z-index: 2;
+    width: 90%;
+    max-width: 800px;
+    margin: auto;
+    padding: 40px 20px;
+    text-align: center;
+    animation: appear 1s ease;
+}
+
+.letter-screen h2 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(28px, 5vw, 43px);
+    color: #d6baff;
+    font-weight: 500;
+}
+
+.letter-intro {
+    max-width: 500px;
+    margin: 20px auto 35px;
+    color: #d0cbdc;
+    font-size: 13px;
+    line-height: 2;
+}
+
+/* ENVELOPE */
+
+.envelope-area {
+    padding: 25px 10px;
+    animation: appear 1s ease;
+}
+
+.envelope {
+    position: relative;
+    width: 190px;
+    height: 130px;
+    margin: 30px auto;
+    background: #76549d;
+    border: 1px solid #d4b2ff;
+    border-radius: 5px;
+    box-shadow: 0 0 35px #b994ff45;
+    transition: 0.7s;
+}
+
+.envelope-body {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(145deg, #8c69b5, #53376f);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+}
+
+.envelope-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #b18bd5;
+    clip-path: polygon(0 0, 100% 0, 50% 65%);
+    transform-origin: top;
+    transition: transform 0.8s ease;
+    z-index: 3;
+}
+
+.envelope-heart {
+    color: #ffe0f2;
+    font-size: 35px;
+    text-shadow: 0 0 15px #ff9ee8;
+    z-index: 4;
+    animation: heartGlow 2s infinite alternate;
+}
+
+@keyframes heartGlow {
+    from {
+        transform: scale(1);
+        text-shadow: 0 0 8px #ff9ee8;
+    }
+
+    to {
+        transform: scale(1.15);
+        text-shadow: 0 0 22px #ff9ee8;
+    }
+}
+
+.envelope.opened .envelope-flap {
+    transform: rotateX(180deg);
+}
+
+.envelope.opened {
+    transform: translateY(10px);
+    opacity: 0.5;
+}
+
+.envelope-caption {
+    color: #c4b4d9;
+    font-size: 12px;
+    margin: 20px 0;
+}
+
+/* PAPEL DA CARTA */
+
+.letter-paper {
+    width: 100%;
+    max-width: 650px;
+    margin: 35px auto;
+    padding: 35px 30px;
+
+    background: linear-gradient(145deg, #f4e9d7, #e8d5bb);
+    color: #49334c;
+
+    border: 3px double #b99a77;
+    border-radius: 5px;
+
+    box-shadow: 0 0 35px #d4b2ff25;
+
+    text-align: left;
+    animation: letterAppear 1s ease;
+}
+
+@keyframes letterAppear {
+    from {
+        opacity: 0;
+        transform: translateY(35px) scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.letter-paper h3 {
+    font-family: 'Cinzel', serif;
+    text-align: center;
+    font-size: 21px;
+    color: #75517d;
+    margin: 15px 0 30px;
+}
+
+.letter-paper p {
+    font-family: 'Montserrat', sans-serif;
+    color: #554254;
+    font-size: 13px;
+    line-height: 2.1;
+    white-space: pre-line;
+    min-height: 100px;
+}
+
+.letter-decoration {
+    text-align: center;
+    color: #a17bb2;
+    font-size: 20px;
+}
+
+.letter-signature {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #b99a77;
+    text-align: right;
+    font-family: 'Cinzel', serif;
+    color: #75517d;
+    line-height: 2;
+    font-size: 13px;
+}
+
+.letter-signature span {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.letter-ending {
+    margin: 30px auto;
+    max-width: 500px;
+    animation: appear 1s ease;
+}
+
+.letter-ending p {
+    color: #e4d2ff;
+    font-family: 'Cinzel', serif;
+    font-size: 18px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+@media (max-width: 600px) {
+
+    .letter-paper {
+        padding: 25px 18px;
+    }
+
+    .letter-paper h3 {
+        font-size: 18px;
+    }
+
+    .letter-paper p {
+        font-size: 12px;
+        line-height: 2;
+    }
+
+    .envelope {
+        width: 165px;
+        height: 115px;
+    }
+
+}
+
+/* =====================================
+   MISSÃO FINAL - PEDIDO DE NAMORO
+===================================== */
+
+.proposal-screen {
+    position: relative;
+    z-index: 2;
+    width: 90%;
+    max-width: 800px;
+    margin: auto;
+    padding: 45px 20px;
+    text-align: center;
+    animation: appear 1s ease;
+}
+
+.proposal-screen h2 {
+    font-family: 'Cinzel', serif;
+    color: #e0c8ff;
+    font-size: clamp(27px, 5vw, 43px);
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+.proposal-stars {
+    color: #e9c4ff;
+    font-size: 23px;
+    letter-spacing: 10px;
+    margin: 25px 0;
+    text-shadow: 0 0 15px #e4aaff;
+}
+
+.proposal-intro {
+    max-width: 480px;
+    margin: 20px auto 35px;
+    color: #d5c9e5;
+    font-size: 13px;
+    line-height: 2;
+}
+
+/* CARTÃO DO PEDIDO */
+
+.proposal-card {
+    max-width: 600px;
+    margin: auto;
+    padding: 40px 30px;
+
+    background: linear-gradient(
+        145deg,
+        rgba(53, 34, 79, 0.96),
+        rgba(24, 19, 48, 0.98)
+    );
+
+    border: 1px solid #d3a6ff;
+    border-radius: 14px;
+
+    box-shadow:
+        0 0 35px #c18aff35,
+        inset 0 0 30px #c18aff10;
+
+    animation: proposalGlow 3s infinite alternate;
+}
+
+@keyframes proposalGlow {
+    from {
+        box-shadow: 0 0 20px #c18aff25;
+    }
+
+    to {
+        box-shadow: 0 0 45px #c18aff65;
+    }
+}
+
+.proposal-heart {
+    font-size: 55px;
+    color: #ff9bd4;
+    text-shadow: 0 0 25px #ff73c7;
+    animation: heartGlow 1.5s infinite alternate;
+    margin-bottom: 15px;
+}
+
+.proposal-small {
+    color: #c6a5f0;
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+.proposal-card h3 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(21px, 4vw, 30px);
+    line-height: 1.6;
+    color: #fff0ff;
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+
+.proposal-message {
+    color: #d5c9e5;
+    font-size: 13px;
+    line-height: 2;
+    max-width: 430px;
+    margin: 0 auto 30px;
+}
+
+#yesProposalButton {
+    display: block;
+    width: 100%;
+    max-width: 320px;
+    margin: auto;
+    padding: 17px 20px;
+
+    background: linear-gradient(90deg, #a66ad5, #e18acb);
+    border: 1px solid #f3c9ff;
+    border-radius: 8px;
+
+    color: white;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#yesProposalButton:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 25px #e18acb80;
+}
+
+.proposal-secondary {
+    display: block;
+    margin: 18px auto 0;
+    background: transparent;
+    border: none;
+    color: #bda8d5;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.proposal-secondary:hover {
+    color: #ffffff;
+}
+
+.proposal-note {
+    min-height: 25px;
+    margin-top: 18px;
+    color: #e8c8ff;
+    font-size: 12px;
+}
+
+/* FINAL FELIZ */
+
+.happy-ending {
+    max-width: 600px;
+    margin: 35px auto;
+    padding: 35px 25px;
+    animation: letterAppear 1s ease;
+}
+
+.celebration-heart {
+    font-size: 85px;
+    animation: heartGlow 1s infinite alternate;
+}
+
+.happy-ending h2 {
+    color: #ffb7e6;
+    margin: 20px 0;
+    text-shadow: 0 0 20px #ff80ce70;
+}
+
+.happy-ending p {
+    color: #e7d9f4;
+    font-size: 14px;
+    line-height: 2;
+    margin: 20px auto;
+}
+
+.happy-ending-message {
+    max-width: 470px;
+}
+
+.happy-ending h3 {
+    color: #ffc4e9;
+    font-family: 'Cinzel', serif;
+    font-size: 25px;
+    margin-top: 30px;
+}
+
+.proposal-screen.celebrating {
+    animation: appear 1s ease;
+}
+
+@media (max-width: 600px) {
+
+    .proposal-card {
+        padding: 30px 18px;
+    }
+
+    .proposal-intro,
+    .proposal-message {
+        font-size: 12px;
+    }
+
+    .proposal-card h3 {
+        font-size: 21px;
+    }
+
+}
