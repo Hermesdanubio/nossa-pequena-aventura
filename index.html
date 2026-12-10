@@ -1,0 +1,281 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Nossa Pequena Aventura ❤️</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <main class="game-container">
+
+        <div class="stars"></div>
+
+        <section class="intro-screen" id="introScreen">
+
+            <div class="game-label">
+                ✦ UMA AVENTURA ESPECIAL ✦
+            </div>
+
+            <h1>
+                Nossa Pequena
+                <span>Aventura</span>
+            </h1>
+
+            <div class="story-text">
+                <p>Existem encontros que acontecem por acaso.</p>
+
+                <p>Às vezes, tudo começa em um jogo e com uma simples mensagem.</p>
+
+                <p>Eu não fazia ideia de que aquela garota tão divertida e extrovertida acabaria se tornando alguém tão especial para mim.</p>
+
+                <p>Mas, de alguma forma, nossa história começou ali.</p>
+
+                <p>E hoje eu tenho uma aventura para te convidar a viver comigo...</p>
+            </div>
+
+            <div class="decorative-line">
+                <span>✧</span>
+            </div>
+
+            <button id="startButton">
+                Iniciar nossa história
+                <span>♡</span>
+            </button>
+
+            <p class="footer-text">
+                Desenvolvido com carinho, especialmente para você.
+            </p>
+
+        </section>
+
+        
+        <section class="chapter-screen hidden" id="chapterScreen">
+
+            <div class="chapter-number">MISSÃO 01</div>
+
+            <h2   h2>Uma pessoa especial</h2>
+
+                <div class="dialogue-box">
+
+                <div class="dialogue-header">
+                    <span class="dialogue-icon">♡</span>
+                    <span>Uma pequena lembrança...</span>
+                </div>
+
+                <div class="dialogue-content">
+                    <p id="dialogueText"></p>
+                </div>
+                </div>
+
+                <div class="dialogue-footer">
+                    <span id="dialogueProgress">1 / 7</span>
+
+                    <button id="nextDialogueButton">
+                        Próximo →
+                    </button>
+                </div>
+
+    </div>
+
+    <p class="mission-footer">
+        ✦ Cada história tem um começo especial ✦
+    </p>
+
+        </section>
+
+    
+    <section class="quiz-screen hidden" id="quizScreen">
+
+        <div class="chapter-number">MISSÃO 02</div>
+
+        <h2>Vamos testar sua memória?</h2>
+
+        <p class="quiz-subtitle">
+            Quero saber se você lembra dos detalhes
+            do começo do que estamos vivendo...
+        </p>
+
+        <div class="quiz-box">
+
+            <div class="quiz-top">
+                <span id="questionNumber">PERGUNTA 01</span>
+                <span id="quizScore">✦ 0 PONTOS</span>
+            </div>
+
+            <div class="quiz-progress">
+                <div id="quizProgressBar"></div>
+            </div>
+
+            <h3 id="questionText"></h3>
+
+            <div class="answers-container" id="answersContainer"></div>
+
+            <p id="quizFeedback"></p>
+
+            <button id="nextQuestionButton" disabled>
+             Escolha uma resposta
+            </button>
+
+        </div>
+
+        <p class="mission-footer">
+            ✦ Cada detalhe faz parte da nossa história ✦
+        </p>
+
+    </section>
+
+
+<!-- MISSÃO 03 -->
+
+    <section class="letter-screen hidden" id="letterScreen">
+
+        <div class="chapter-number">MISSÃO 03</div>
+
+        <h2>Uma surpresa especial</h2>
+
+        <p class="letter-intro" id="letterIntro">
+            Parece que você chegou ao fim da aventura...
+            mas ainda existe algo que quero te contar.
+        </p>
+
+        <!-- ENVELOPE -->
+
+        <div class="envelope-area" id="envelopeArea">
+
+            <div class="envelope" id="envelope">
+                <div class="envelope-flap"></div>
+
+                <div class="envelope-body">
+                    <span class="envelope-heart">♥</span>
+                </div>
+
+            </div>
+
+            <p class="envelope-caption">
+                Uma carta feita especialmente para você.
+            </p>
+
+            <button id="openLetterButton">
+                Abrir carta ♡
+            </button>
+
+        </div>
+
+        <!-- CARTA -->
+
+        <div class="letter-paper hidden" id="letterPaper">
+
+            <div class="letter-decoration">✧ ♡ ✧</div>
+
+            <h3>Para alguém muito especial...</h3>
+
+            <p id="letterText"></p>
+
+            <div class="letter-signature">
+                Com muito carinho,<br>
+                <span>De alguém que escolhe você. ❤️</span>
+            </div>
+
+            <div class="letter-decoration">✧</div>
+
+        </div>
+
+        <div class="letter-ending hidden" id="letterEnding">
+
+            <p>
+                Mas ainda existe uma pergunta que eu gostaria de fazer...
+            </p>
+
+            <button id="finalMissionButton">
+                Continuar aventura →
+            </button>
+
+        </div>
+
+    </section>
+
+
+<!-- MISSÃO FINAL - O PEDIDO -->
+
+    <section class="proposal-screen hidden" id="proposalScreen">
+
+        <div class="chapter-number">MISSÃO FINAL</div>
+
+        <div class="proposal-stars">✦ ✧ ♡ ✧ ✦</div>
+
+        <h2>O começo de uma nova aventura...</h2>
+
+        <p class="proposal-intro">
+            Depois de tudo que vivemos até aqui,
+            existe algo que eu ainda quero te perguntar.
+        </p>
+
+        <div class="proposal-card" id="proposalCard">
+
+            <div class="proposal-heart">♥</div>
+
+            <p class="proposal-small">
+                UMA PERGUNTA MUITO ESPECIAL
+            </p>
+
+            <h3>
+                Você aceita namorar comigo oficialmente?
+            </h3>
+
+            <p class="proposal-message">
+                Quero continuar escrevendo nossa história,
+                vivendo novas aventuras e construindo
+                muitos momentos ao seu lado.
+            </p>
+
+            <button id="yesProposalButton">
+                SIM, EU ACEITO! ❤️
+            </button>
+
+            <button class="proposal-secondary" id="thinkProposalButton">
+             Quero pensar um pouquinho...
+            </button>
+
+            <p class="proposal-note" id="proposalNote"></p>
+
+        </div>
+
+        <!-- FINAL FELIZ -->
+
+        <div class="happy-ending hidden" id="happyEnding">
+
+            <div class="celebration-heart">💖</div>
+
+            <h2>ELA DISSE SIM!</h2>
+
+            <p>
+                Nossa aventura acaba de ganhar um novo capítulo.
+            </p>
+
+            <p class="happy-ending-message">
+                Obrigado por escolher viver essa história comigo.
+                Que esse seja apenas o começo de muitas aventuras,
+                risadas, abraços e momentos inesquecíveis.
+            </p>
+
+            <h3>
+                Eu te amo! ❤️
+            </h3>
+
+            <div class="proposal-stars">✦ ♡ ✧ ♡ ✦</div>
+
+        </div>
+
+    </section>
+
+
+    </main>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
